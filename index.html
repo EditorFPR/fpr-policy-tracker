@@ -8,6 +8,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
 <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script>
+  // Suppress the in-browser Babel transformer warning without affecting other console warnings
+  (function() {
+    var origWarn = console.warn;
+    console.warn = function() {
+      var first = arguments[0];
+      if (typeof first === 'string' && first.indexOf('in-browser Babel transformer') !== -1) return;
+      return origWarn.apply(console, arguments);
+    };
+  })();
+</script>
 <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -91,7 +102,7 @@ const POLICIES = [
     id: 2, title: "Constitutional Reform Process",
     ministry: "justice", category: "Governance", status: "In Progress", progress: 85,
     description: "Comprehensive review of the 2013 Constitution to address democratic deficits. Amendment Bill to reduce amendment threshold from 75% to 66% was defeated by one vote in March 2025. The seven-member Constitutional Review Commission, chaired by Sevuloni Valenitabua, was commissioned in March 2026 and handed its Review Report and Draft Constitution of the Republic of Fiji 2026 to President Ratu Naiqama Lalabalavu on 31 August 2026. Cabinet considered the report on 8 September 2026. The Constitution (Amendment) Bill 2026 (Bill No. 32) was introduced to Parliament, passed its first reading (MPs voted 36 to 13 to suspend Standing Orders), and reportedly passed its second reading. An 11-member Special Committee chaired by PM Rabuka — with Gavoka as deputy, plus Prasad, Turaga, Vosarogo, Tabuya, Bulitavu, Opposition Leader Seruiratu and three other opposition members — was established to scrutinise the Bill and receive public submissions. Public consultations opened on 15 October 2026. The Bill differs from the CRC report: only the President and Vice-President are capped at two four-year terms (no PM term limit despite Rabuka's personal support for one); Qoliqoli ownership extends to the Exclusive Economic Zone; and Chapter 14 retains coup immunity, granting 'absolute and unconditional' immunity to the President, Ministers, military, police, judiciary and public servants from 5 December 2006 (some Crimes Act offences excluded). The new Constitution would commence on 31 March 2028, or earlier at the President's discretion. RFMF Commander Kalouniwai and Rewa chief Ro Naulu Mataitini have publicly backed removing the constitutional immunity provisions. Rabuka has tied the Bill to the general election: 'If it fails, we stop. That's it. We go to election.' Note: Siromi Turaga resigned as Acting Attorney-General in October 2026 but is continuing to attend Special Committee deliberations.",
-    commitmentType: "Coalition Manifesto Promise", year: 2022, updated: "December 2026",
+    commitmentType: "Coalition Manifesto Promise", year: 2022, updated: "15 December 2026",
     milestones: [
       { label: "Supreme Court advisory opinion sought", done: true, date: "2024" },
       { label: "Supreme Court lowers amendment threshold to two-thirds", done: true, date: "Aug 2025" },
@@ -123,8 +134,9 @@ const POLICIES = [
       { label: "SODELPA u-turns: Radrodro declares 'totally against the 2013 Constitution', SODELPA MPs to vote against Bill 32", done: true, date: "Early Dec 2026" },
       { label: "Rabuka publicly expresses confidence Bill 32 will pass third reading", done: true, date: "9 Dec 2026" },
       { label: "Rabuka confirms Parliament dissolution on 24 December 2026", done: true, date: "10 Dec 2026" },
-      { label: "Special Committee reports back to Parliament", done: false, date: "14-18 Dec 2026" },
-      { label: "Bill 32 third reading at additional Parliament sitting (two-thirds majority required)", done: false, date: "14-18 Dec 2026" },
+      { label: "Final sitting opens: Order Paper amended three times, sitting pushed from 9am to 2pm to 5pm", done: true, date: "14 Dec 2026" },
+      { label: "Special Committee tables report: recommends removing immunity, Senate and VP; adds anti-corruption office and 5-year term; recommends Parliament proceed with third reading", done: true, date: "14 Dec 2026" },
+      { label: "Bill 32 third reading at additional Parliament sitting (two-thirds majority required)", done: false, date: "15-18 Dec 2026" },
       { label: "Parliament dissolution (confirmed)", done: false, date: "24 Dec 2026" },
       { label: "Last date for Writ of Elections to be issued", done: false, date: "24 Dec 2026" },
       { label: "If Bill 32 fails, Fiji goes to polls under the 2013 Constitution", done: false, date: "Contingent" },
@@ -132,7 +144,7 @@ const POLICIES = [
       { label: "General election", done: false, date: "By 6 Feb 2027" },
       { label: "New Constitution commences (if referendum passes)", done: false, date: "31 Mar 2028 or earlier" },
     ],
-    impact: "Constitution (Amendment) Bill 2026 (Bill No. 32) through first and second readings. Special Committee public consultations opened 15 October 2026. Bill 32 third reading postponed twice: first from 2 November 2026 (Special Committee deadline extension); second from the 30 November-4 December 2026 sitting (now rescheduled to the additional 14-18 December 2026 sitting). Attorney-General Sevuloni Valenitabua clarified on 5 November 2026 that Bill 32 remains a Bill even after third reading: it requires a referendum and Presidential assent before becoming law. Parliament dissolution confirmed by Rabuka on 10 December 2026 as 24 December 2026, making the 14-18 December sitting the final sitting of this Parliament. Both coalition partners have now hardened positions against Bill 32: NFP withdrew from the Special Committee and the Management Board has directed its four MPs to vote against the Bill; SODELPA reversed position entirely from conditional support to opposition, with Leader Aseri Radrodro declaring SODELPA 'totally against the 2013 Constitution' and refusing to support Bill 32 because it preserves too much of the 2013 Constitution. Losing all seven NFP-SODELPA MPs from Government's 38-vote second reading tally cuts support to 31, well below the 37 two-thirds threshold. Government therefore needs six additional votes from Opposition (Seruiratu, People First Party, independents). On 9 December 2026, Rabuka publicly stated he is 'confident' of having the numbers, saying 'it will come down to the vote and they will deal with it when they get there.' Rabuka has also threatened to remove coalition Cabinet members who vote against the Bill: 'If they have the vote, they show their hand, then I will have to ask them to leave the Cabinet.' If Bill 32 fails, Fiji will go to polls under the 2013 Constitution. Bill departs from CRC on PM term limits (none), Qoliqoli (extended to EEZ) and immunity (retained from 5 Dec 2006). Unity Fiji has proposed a two-stage referendum alternative. RFMF Commander Kalouniwai and Rewa chief Ro Naulu Mataitini have publicly opposed the immunity provisions.",
+    impact: "Constitution (Amendment) Bill 2026 (Bill No. 32) through first and second readings. Special Committee public consultations opened 15 October 2026. Bill 32 third reading postponed twice: first from 2 November 2026; second from the 30 November-4 December 2026 sitting. The final 14-18 December 2026 sitting opened on 14 December with the Order Paper amended three times (sitting pushed from 9am to 2pm to 5pm). The Special Committee tabled its report on 14 December 2026 recommending substantial departures from the Bill as drafted: removal of the constitutional immunity provisions, a bar on immunity for those involved in the unlawful overthrow of a constitutional government, removal of the Senate, removal of the Vice-President position, establishment of an independent Serious Fraud and Anti-Corruption Office, and a five-year parliamentary term with the proposed arrangements to come into effect after the 2027 general election. The Committee has commended the Bill to Parliament for third reading despite the extensive proposed changes. The Committee's recommendations align with the CRC's original draft on immunity and with SODELPA's substantive concerns, potentially shifting the arithmetic going into the vote. Attorney-General Sevuloni Valenitabua clarified on 5 November 2026 that Bill 32 remains a Bill even after third reading: it requires a referendum and Presidential assent before becoming law. Parliament dissolution confirmed by Rabuka on 10 December 2026 as 24 December 2026. NFP withdrew from the Special Committee and the Management Board has directed its four MPs to vote against Bill 32. SODELPA position at second reading moved from conditional support through opposition to current reported eight conditions for support; verification of SODELPA's position post-Committee-report pending. If NFP votes against, Government must hold its 38 second-reading votes and secure additional cross-bench support to reach the 37 two-thirds threshold. On 9 December 2026, Rabuka publicly stated he is 'confident' of having the numbers. Rabuka has also threatened to remove coalition Cabinet members who vote against the Bill: 'If they have the vote, they show their hand, then I will have to ask them to leave the Cabinet.' If Bill 32 fails, Fiji will go to polls under the 2013 Constitution. RFMF Commander Kalouniwai and Rewa chief Ro Naulu Mataitini have publicly opposed the immunity provisions, a position now reflected in the Committee's own recommendations.",
   },
   {
     id: 3, title: "VAT Increase (9% to 15%, revised to 12.5%)",
@@ -1259,7 +1271,7 @@ const DashboardView = ({ policies, ministries, onSelectPolicy }) => {
         <h1 style={{ fontFamily: "'Libre Baskerville', serif", fontSize: 26, fontWeight: 700, color: "var(--navy)" }}>Coalition Government Policy Tracker</h1>
         <p style={{ fontSize: 14, color: "var(--text-secondary)", marginTop: 6 }}>
         Tracking {total} real commitments by Rabuka's Coalition Government since December 2022. Based on manifesto promises, parliamentary Hansard, and ministerial statements.
-          <strong style={{ color: "var(--coral)" }}> Updated 12 December 2026</strong>
+          <strong style={{ color: "var(--coral)" }}> Updated 15 December 2026</strong>
         </p>
       </div>
       <div style={{ display: "flex", gap: 16, marginBottom: 28, flexWrap: "wrap" }}>
@@ -1488,7 +1500,7 @@ const Header = ({ view, setView }) => {
           {navBtn("Policies", "policies")}
           {navBtn("Ministries", "ministries")}
         </nav>
-        <div style={{ marginLeft: "auto", fontSize: 12, color: "rgba(255,255,255,0.5)" }}>Updated 12 December 2026</div>
+        <div style={{ marginLeft: "auto", fontSize: 12, color: "rgba(255,255,255,0.5)" }}>Updated 15 December 2026</div>
         <a href="https://fijipoliticalreview.com/about-the-fprs-interactive-tools/" style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", marginLeft: 16, textDecoration: "none" }}>About this tracker</a>
       </div>
     </header>
